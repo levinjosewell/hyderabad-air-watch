@@ -6,23 +6,23 @@
 
 @layer base {
   :root {
-    --background: 220 20% 6%;
+    --background: 222 20% 8%;
     --foreground: 210 40% 98%;
 
-    --card: 220 20% 10%;
+    --card: 222 20% 12%;
     --card-foreground: 210 40% 98%;
 
-    --popover: 220 20% 8%;
+    --popover: 222 20% 10%;
     --popover-foreground: 210 40% 98%;
 
     --primary: 180 100% 50%;
-    --primary-foreground: 220 20% 6%;
+    --primary-foreground: 222 20% 8%;
 
-    --secondary: 220 20% 15%;
+    --secondary: 222 20% 18%;
     --secondary-foreground: 210 40% 98%;
 
-    --muted: 220 20% 18%;
-    --muted-foreground: 215 20% 55%;
+    --muted: 222 20% 20%;
+    --muted-foreground: 215 20% 60%;
 
     --accent: 280 100% 65%;
     --accent-foreground: 210 40% 98%;
@@ -30,8 +30,8 @@
     --destructive: 0 84% 60%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 220 20% 18%;
-    --input: 220 20% 15%;
+    --border: 222 20% 20%;
+    --input: 222 20% 18%;
     --ring: 180 100% 50%;
 
     --radius: 0.75rem;
@@ -45,7 +45,7 @@
     --aqi-hazardous: 320 100% 40%;
 
     /* Glassmorphism */
-    --glass-bg: 220 20% 12% / 0.7;
+    --glass-bg: 222 20% 14% / 0.8;
     --glass-border: 210 40% 98% / 0.1;
     --glass-blur: 20px;
 
@@ -54,36 +54,14 @@
     --glow-accent: 280 100% 65% / 0.3;
     --glow-danger: 0 100% 55% / 0.4;
 
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-
-  .dark {
-    --background: 220 20% 6%;
-    --foreground: 210 40% 98%;
-    --card: 220 20% 10%;
-    --card-foreground: 210 40% 98%;
-    --popover: 220 20% 8%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 180 100% 50%;
-    --primary-foreground: 220 20% 6%;
-    --secondary: 220 20% 15%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 220 20% 18%;
-    --muted-foreground: 215 20% 55%;
-    --accent: 280 100% 65%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 220 20% 18%;
-    --input: 220 20% 15%;
-    --ring: 180 100% 50%;
+    --sidebar-background: 222 20% 10%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 180 100% 50%;
+    --sidebar-primary-foreground: 222 20% 8%;
+    --sidebar-accent: 222 20% 18%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 222 20% 20%;
+    --sidebar-ring: 180 100% 50%;
   }
 }
 
@@ -92,9 +70,15 @@
     @apply border-border;
   }
 
+  html, body, #root {
+    min-height: 100vh;
+  }
+
   body {
     @apply bg-background text-foreground font-sans antialiased;
     font-family: 'Inter', sans-serif;
+    background-color: hsl(222, 20%, 8%);
+    color: hsl(210, 40%, 98%);
   }
 
   .font-mono {
@@ -104,39 +88,45 @@
 
 @layer components {
   .glass-panel {
-    @apply bg-card/70 backdrop-blur-xl border border-white/10 shadow-2xl;
+    background: hsl(222 20% 12% / 0.8);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid hsl(210 40% 98% / 0.1);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
   }
 
   .glass-panel-light {
-    @apply bg-card/50 backdrop-blur-lg border border-white/5;
+    background: hsl(222 20% 12% / 0.5);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid hsl(210 40% 98% / 0.05);
   }
 
   .glow-primary {
-    box-shadow: 0 0 40px hsl(var(--glow-primary)),
-                0 0 80px hsl(var(--glow-primary)),
-                inset 0 0 20px hsl(var(--glow-primary));
+    box-shadow: 0 0 40px hsl(180 100% 50% / 0.3),
+                0 0 80px hsl(180 100% 50% / 0.2);
   }
 
   .glow-accent {
-    box-shadow: 0 0 30px hsl(var(--glow-accent)),
-                0 0 60px hsl(var(--glow-accent));
+    box-shadow: 0 0 30px hsl(280 100% 65% / 0.3),
+                0 0 60px hsl(280 100% 65% / 0.2);
   }
 
   .glow-danger {
-    box-shadow: 0 0 40px hsl(var(--glow-danger)),
-                0 0 80px hsl(var(--glow-danger));
+    box-shadow: 0 0 40px hsl(0 100% 55% / 0.4),
+                0 0 80px hsl(0 100% 55% / 0.3);
   }
 
   .text-glow {
     text-shadow: 0 0 10px currentColor, 0 0 20px currentColor;
   }
 
-  .aqi-very-good { @apply text-emerald-400; }
-  .aqi-good { @apply text-green-400; }
-  .aqi-moderate { @apply text-yellow-400; }
-  .aqi-high { @apply text-orange-400; }
-  .aqi-very-high { @apply text-red-500; }
-  .aqi-hazardous { @apply text-fuchsia-500; }
+  .aqi-very-good { color: hsl(145 80% 45%); }
+  .aqi-good { color: hsl(120 60% 50%); }
+  .aqi-moderate { color: hsl(45 100% 55%); }
+  .aqi-high { color: hsl(30 100% 55%); }
+  .aqi-very-high { color: hsl(0 100% 60%); }
+  .aqi-hazardous { color: hsl(320 100% 55%); }
 
   .bg-aqi-very-good { background-color: hsl(145 80% 35%); }
   .bg-aqi-good { background-color: hsl(120 60% 45%); }
@@ -160,12 +150,15 @@
   }
 
   .pulse-dot {
-    @apply relative;
+    position: relative;
   }
 
   .pulse-dot::before {
     content: '';
-    @apply absolute inset-0 rounded-full animate-ping;
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    animation: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
     background: currentColor;
     opacity: 0.4;
   }
@@ -194,20 +187,28 @@
     to { opacity: 1; }
   }
 
+  @keyframes ping {
+    75%, 100% {
+      transform: scale(2);
+      opacity: 0;
+    }
+  }
+
   .scrollbar-thin::-webkit-scrollbar {
     width: 6px;
     height: 6px;
   }
 
   .scrollbar-thin::-webkit-scrollbar-track {
-    @apply bg-transparent;
+    background: transparent;
   }
 
   .scrollbar-thin::-webkit-scrollbar-thumb {
-    @apply bg-muted-foreground/30 rounded-full;
+    background: hsl(215 20% 40% / 0.3);
+    border-radius: 9999px;
   }
 
   .scrollbar-thin::-webkit-scrollbar-thumb:hover {
-    @apply bg-muted-foreground/50;
+    background: hsl(215 20% 40% / 0.5);
   }
 }
